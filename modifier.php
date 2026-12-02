@@ -22,7 +22,7 @@ if($resFound){ //initialisation des variables contenant les informations du fich
     $resDesc = $actualDoc['description'];
     $resUrl = $actualDoc['url'] ?? ''; //condition simple 
     $resFichier = $actualDoc['url'] ?? '';
-    $resDate = $actualDoc['Date'];
+    $resDate = $actualDoc['date'];
 }
 ?>
 <!doctype html>
