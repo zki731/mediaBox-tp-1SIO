@@ -12,4 +12,12 @@ require_once "includes/fonctions.php";
 
 <h1>Display Test</h1>
 
+<?php
+
+$allDocuments = lire();
+
+
+?>
+
+
 </body>

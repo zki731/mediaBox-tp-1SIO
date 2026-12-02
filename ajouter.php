@@ -107,13 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <!-- Affichage simple des erreurs, à styliser avec du CSS -->
 <?php if (!empty($erreurs)): ?>
-    <div class="alert-erreurs">
-        <ul>
-            <?php foreach ($erreurs as $erreur): ?>
-                <li><?= htmlspecialchars($erreur) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
+    
 <?php endif; ?>
 
 
