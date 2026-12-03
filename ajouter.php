@@ -72,10 +72,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     'fichier'     => $nomFichier,
                     'date'        => date('Y-m-d')
                 ]);
-
                 header("Location: index.php");
                 exit;
-
             } else {
                 $erreurs[] = "Erreur lors de l'enregistrement du fichier sur le serveur.";
             }
@@ -88,7 +86,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 'url'         => $url,
                 'date'        => date('Y-m-d')
             ]);
-
             header("Location: index.php");
             exit;
         }
@@ -146,7 +143,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <br>
     <button type="submit">Envoyer</button>
 </form>
-<!-- //Script JS : -->
+<!-- JS : -->
 
 <script type="text/javascript">
     console.log("Hello World");
@@ -196,9 +193,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     gererAffichage();
 </script>
-
-
-
-
 </body>
 </html>
