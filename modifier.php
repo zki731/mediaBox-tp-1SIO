@@ -38,6 +38,16 @@ if($resType=='favori'){
 }
 
 elseif($resType=='document' && !isset($_FILES["fichier"]) && $_FILES["fichier"]["error"] !==UPLOAD_ERR_NO_FILE){ //verifie le type de document, s'il y a un fichier, et si le fichier a été choisi
+    if ($_FILES['fichier']['error'] === UPLOAD_ERR_OK) { //Vérifie qu'il n'y a pas d'erreurs
+            $ext = strtolower(pathinfo($_FILES['fichier']['name'], PATHINFO_EXTENSION)); // L42 et 43 sont copiées de ajouter.php pour gérer l'extension de document
+            $autorisees = ['pdf', 'doc', 'docx', 'txt', 'jpg', 'png'];
+            if (!in_array($ext, $autorisees)) {
+                $erreurs[] = "Extension non autorisée. Formats acceptés : " . implode(', ', $autorisees); //Affiche les types de fichiers autorisés dans l'erreur (copié de ajouter.php)
+            } 
+            elseif($caca){
+
+            }
+} 
     
 }
 ?>
