@@ -1,12 +1,3 @@
-id:"1"
-type:"document"
-titre:"Cours RGPD"
-mots-cles:"RGPD, réglementation, sensibilisation"
-description:"Cours de sensibilisation à la protections
-des données."
-fichier:"document_1.pdf"
-date:"2026-10-15"
-
 id:"3"
 type:"favori"
 titre:"U.GG LOL"

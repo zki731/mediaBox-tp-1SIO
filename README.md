@@ -24,6 +24,7 @@ WIP :
 CONCERNANT L'USAGE DE L'IA :
 
 - L'intelligence artificielle me sert surtout d'agent de réflexion, elle m'aide sans me fournir l'intégralité du code, à comprendre pédagogiquement les concepts nécessaires à la réalisation du projet, au travers d'exemples
+- Gemini Neon a réalisé le design CSS de l'application, au vu de mes piètres talents de graphiste.
 
 NB :
 - Le commit "test" qui contient le gros de "ajouter.php" est lié a un bug de git qui m'empechait de push. J'ai enfin réussi le push, mais sans le détail.

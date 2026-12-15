@@ -1,15 +1,12 @@
 <?php
-//Suppresion d'un document.
+// Suppression d'une ressource (dans data/ressources.txt et dans uploads/ si c'est un document)
 require_once "includes/fonctions.php";
 
-if(isset($_GET['id'])){ //Au click, si la variable id est set (si le doc existe) supprime la variable id
+if (isset($_GET['id']) && $_GET['id'] !== '') {
     $id = $_GET['id'];
-    $allDocuments = lire();
-    foreach($allDocuments as $docs){
-        
-    }
+    supprimer($id); // Supprime l'entrée du fichier texte et le fichier physique associé dans uploads/
 }
+
 header("Location: index.php");
 exit;
 
-?>
