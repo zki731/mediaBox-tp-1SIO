@@ -37,18 +37,16 @@ function lire(string $motsCles = '') {
     while ($i < $nbLignes) {
         $ligne = trim($lignes[$i]); // Supprime les espaces et tabulations en début et fin de ligne
 
-        // --- Ligne vide : fin d'un document ---
         if ($ligne === "") {
             if (!empty($doc)) {
-                $documents[] = $doc; // Ajoute le document courant au tableau final
-                $doc = [];           // Réinitialise le tableau pour le prochain document
+                $documents[] = $doc; 
+                $doc = [];           
             }
-            $i++;       // Passe à la ligne suivante
-            continue;   // Revient au début de la boucle pour traiter la ligne suivante
+            $i++;       
+            continue;   
         }
 
-        // Recherche la position du caractère ":" qui sépare clé et valeur
-        $pos = strpos($ligne, ":");
+        $pos = strpos($ligne, ":"); 
 		
 		// Vérifie l'existence du séparateur ":" entre la clé et la valeur
 		if(!preg_match('/^[^:" ]*:\s*"/', $ligne)){
@@ -111,15 +109,15 @@ function lire(string $motsCles = '') {
         if (!empty($motsRecherches)) {
             $resultats = [];
 
-            foreach ($documents as $ressource) {
+            foreach ($documents as $ressource) { 
                 
-                $champMotsCles = $ressource['mots-cles'] ?? '';
+                $champMotsCles = $ressource['mots-cles'] ?? ''; 
                 $listeBrute = explode(',', $champMotsCles);
                 $motsRessource = [];
 
                 foreach ($listeBrute as $motDoc) {
-                    $motDocPropre = normaliser($motDoc);
-                    $motDocPropre = preg_replace('/\s+/', ' ', $motDocPropre);
+                    $motDocPropre = normaliser($motDoc); // normalisation du document (Cybersécurité deviens cybersecurite)
+                    $motDocPropre = preg_replace('/\s+/', ' ', $motDocPropre); //suggestion de gemini pour transformer plusieurs espaces en un
 
                     if ($motDocPropre !== '') {
                         $motsRessource[] = $motDocPropre;
@@ -128,7 +126,7 @@ function lire(string $motsCles = '') {
 
                 
                 $tousPresents = true;
-                foreach ($motsRecherches as $motRecherche) {
+                foreach ($motsRecherches as $motRecherche) { //
                     if (!in_array($motRecherche, $motsRessource, true)) {
                         $tousPresents = false;
                         break;

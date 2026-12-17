@@ -35,7 +35,7 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
         $erreurs[] = "Le titre est obligatoire.";
     }
 
-    // Validations spécifiques selon le type de ressource
+    // Validations spécifiques selon le type de ressource. Si c'est une 
     if ($resType == 'favori') {
         $resUrl = trim($_POST['lien'] ?? '');
         if ($resUrl == '' || !filter_var($resUrl, FILTER_VALIDATE_URL)) { // Renvoie une erreur si l'url rentrée est vide ou non valide
