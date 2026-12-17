@@ -130,7 +130,7 @@ article:hover {
 }
 
 /* Barre de titre bleue brillante Luna */
-article h1 {
+article h2 {
     position: relative;
     margin: 0 0 4px 0;
     padding: 7px 38px 7px 10px;
@@ -160,7 +160,7 @@ article h1 {
 }
 
 /* Icône du document / favori dans la barre de titre */
-article h1 img {
+article h2 img {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
@@ -171,7 +171,7 @@ article h1 img {
 }
 
 /* Bouton rouge "Fermer" [×] typique de Windows XP -> sert à supprimer la ressource */
-article h1 a.btn-fermer {
+article h2 a.btn-fermer {
     position: absolute;
     right: 7px;
     top: 50%;
@@ -201,11 +201,11 @@ article h1 a.btn-fermer {
     transition: filter 0.12s ease;
 }
 
-article h1 a.btn-fermer:hover {
+article h2 a.btn-fermer:hover {
     filter: brightness(1.15);
 }
 
-article h1 a.btn-fermer:active {
+article h2 a.btn-fermer:active {
     filter: brightness(0.85);
 }
 
@@ -573,9 +573,9 @@ form input[type="submit"] {
    8. BARRE DE FILTRE PAR MOTS-CLÉS & MESSAGE "AUCUN RÉSULTAT" (index.php)
    -------------------------------------------------------------------------- */
 #filtre {
-    flex-basis: 100%;
-    max-width: 780px;
-    margin: 0 auto 8px auto;
+    flex: 1 0 100%;
+    max-width: none;
+    margin: 0 0 8px 0;
     padding: 0 16px 14px 16px;
     flex-direction: row;
     flex-wrap: wrap;
@@ -585,7 +585,7 @@ form input[type="submit"] {
 
 #filtre::before {
     content: "MediaBox — Filtrer les ressources";
-    flex-basis: 100%;
+    flex: 0 0 calc(100% + 32px);
     margin: 0 -16px 6px -16px;
 }
 

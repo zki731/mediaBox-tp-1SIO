@@ -33,11 +33,11 @@ $ressources = lire($filtre);
                 $chemin = ($res['type'] === "document") ? 'uploads/' . ($res['fichier'] ?? '') : ($res['url'] ?? '');
                 ?>
                 <article>
-                    <h1>
+                    <h2>
                         <img src="<?= $logo ?>" alt="<?= htmlspecialchars($res['type'], ENT_QUOTES, 'UTF-8') ?>" width="32" height="32">
                         <span><?= htmlspecialchars($res['titre'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></span>
                         <a href="supprimer.php?id=<?= urlencode($res['id']) ?>" class="btn-fermer" title="Supprimer cette ressource" aria-label="Supprimer cette ressource" onclick="return confirm('Supprimer cette ressource ?');">×</a>
-                    </h1>
+                    </h2>
                     <p>Mots-clés : <?= htmlspecialchars($res['mots-cles'] ?? '', ENT_QUOTES, 'UTF-8', false) ?></p>
                     <?php if (!empty($res['description'])): ?>
                         <p><?= nl2br(htmlspecialchars($res['description'], ENT_QUOTES, 'UTF-8', false)) ?></p>

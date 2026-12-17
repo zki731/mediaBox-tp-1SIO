@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <?php endif; ?>
 
 
-<form METHOD="POST" enctype="multipart/form-data"> <!-- permet d'avertir le navigateur que le formulaire va envoyer et du texte et des fichiers binaires -->
+<form method="POST" enctype="multipart/form-data"> <!-- permet d'avertir le navigateur que le formulaire va envoyer et du texte et des fichiers binaires -->
    <label for="resType">Choissisez un type de ressource</label>
     <select id="resType" name="type">
         <option value="choice" disabled selected>VEUILLEZ CHOISIR UN TYPE DE DOCUMENT</option>
@@ -130,7 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div id="champDocument" style="display: none; margin-top: 10px;">
         <label for="fichier">Sélectionnez votre fichier :</label>
         <input type="file" id="fichier" name="fichier">
-        <label for="Titre">Veuillez entrer un titre pour votre document</label>
+        <label for="docName">Veuillez entrer un titre pour votre document</label>
         <input type="text" id="docName" name="titre">
     </div>
 
@@ -156,7 +156,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </form>
 <!-- JS : -->
 
-<script type="text/javascript">
+<script>
     console.log("Hello World");
     //Récupération des blocs HTML
     let docType = document.getElementById('resType');

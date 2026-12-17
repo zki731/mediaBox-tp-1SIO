@@ -21,6 +21,10 @@ CONCERNANT L'USAGE DE L'IA :
 - Elle m'a notamment aidé sur ces trois parties : modifier la fonction lire() pour le filtre, et la mise en page finale de index.php. Elle a fait le CSS en se basant sur mon idée (design windows xp) (je ne suis pas un très bon graphiste). Elle m'as aussi aiguillé et conseillé sur la réalisation des derniers détails (validation W3C, etc) en me proposant des idées et en m'éclairant sur les notions que je manipulais.
 
 
+TEST EFFECTUÉS : 
 
-NB : Le gros commit test qui contient tout ajouter.php est lié a un bug, je n'arrivais pas a push avec un commentaire détaillé, et quand j'ai résolu le problème j'ai push avec "test".
-------------------------------------------------------
+- Ajout d'un document invalide : discord.exe. Refus d'upload avec message d'erreur
+- Modification d'un document sans changer le fichier -> L'ancien est sauvegardé
+- Suppresion d'un document via la croix rouge : 
+
+
