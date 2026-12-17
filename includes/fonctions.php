@@ -16,7 +16,7 @@ const FICHIER_GED = 'data/ressources.txt';
  * Lire tous les documents depuis le fichier texte.
  *******************************************************************/
 
-function lire() {
+function lire(string $motsCles = '') {
     // Vérifie si le fichier existe, sinon affiche un message d'erreur
     if (!file_exists(FICHIER_GED)) {
         echo "ERREUR : le fichier de données ".FICHIER_GED." n'existe pas.<br>";
@@ -88,6 +88,60 @@ function lire() {
     // Ajoute le dernier document si le fichier ne se termine pas par une ligne vide
     if (!empty($doc)) {
         $documents[] = $doc;
+    }
+
+    // --- Filtrage par mots-clés (si un filtre a été saisi) ---
+    if (trim($motsCles) !== '') {
+        
+        $motsSaisis = explode(',', $motsCles);
+        $motsRecherches = [];
+
+        foreach ($motsSaisis as $mot) {
+            $motPropre = normaliser($mot);
+            
+            $motPropre = preg_replace('/\s+/', ' ', $motPropre);
+
+            
+            if ($motPropre !== '' && !in_array($motPropre, $motsRecherches, true)) {
+                $motsRecherches[] = $motPropre;
+            }
+        }
+
+        // Si après nettoyage il y a bien au moins un mot-clé à chercher
+        if (!empty($motsRecherches)) {
+            $resultats = [];
+
+            foreach ($documents as $ressource) {
+                
+                $champMotsCles = $ressource['mots-cles'] ?? '';
+                $listeBrute = explode(',', $champMotsCles);
+                $motsRessource = [];
+
+                foreach ($listeBrute as $motDoc) {
+                    $motDocPropre = normaliser($motDoc);
+                    $motDocPropre = preg_replace('/\s+/', ' ', $motDocPropre);
+
+                    if ($motDocPropre !== '') {
+                        $motsRessource[] = $motDocPropre;
+                    }
+                }
+
+                
+                $tousPresents = true;
+                foreach ($motsRecherches as $motRecherche) {
+                    if (!in_array($motRecherche, $motsRessource, true)) {
+                        $tousPresents = false;
+                        break;
+                    }
+                }
+
+                if ($tousPresents) {
+                    $resultats[] = $ressource;
+                }
+            }
+
+            return $resultats;
+        }
     }
 
     // Retourne le tableau contenant tous les documents

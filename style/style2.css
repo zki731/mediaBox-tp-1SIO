@@ -170,9 +170,8 @@ article h1 img {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-/* Bouton décoratif rouge "Fermer" [×] typique de Windows XP */
-article h1::after {
-    content: "×";
+/* Bouton rouge "Fermer" [×] typique de Windows XP -> sert à supprimer la ressource */
+article h1 a.btn-fermer {
     position: absolute;
     right: 7px;
     top: 50%;
@@ -180,9 +179,13 @@ article h1::after {
 
     width: 21px;
     height: 21px;
+    margin: 0;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
 
     font-family: var(--xp-font-ui);
     font-size: 16px;
@@ -195,6 +198,15 @@ article h1::after {
     border: 1px solid #ffffff;
     border-radius: 3px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: filter 0.12s ease;
+}
+
+article h1 a.btn-fermer:hover {
+    filter: brightness(1.15);
+}
+
+article h1 a.btn-fermer:active {
+    filter: brightness(0.85);
 }
 
 /* Contenu texte dans le corps beige de la fenêtre */
@@ -218,10 +230,11 @@ article p:last-of-type {
 /* --------------------------------------------------------------------------
    4. BOUTONS WINDOWS XP (Classiques, Défaut & Suppression)
    -------------------------------------------------------------------------- */
-article a,
+article > a,
 form button[type="submit"],
 form input[type="submit"],
-body:has(form) > a,
+#filtre .btn-reset,
+body:has(form:not(#filtre)) > a,
 body:has(.errorDisplay) > a {
     display: inline-block;
     text-align: center;
@@ -250,19 +263,20 @@ body:has(.errorDisplay) > a {
 }
 
 /* Espacement des boutons d'action dans chaque fenêtre <article> */
-article a {
+article > a {
     margin: 2px 14px;
 }
 
-article a:first-of-type {
+article > a:first-of-type {
     margin-top: auto;
 }
 
 /* Halo orange emblématique au survol d'un bouton XP */
-article a:hover,
+article > a:hover,
 form button[type="submit"]:hover,
 form input[type="submit"]:hover,
-body:has(form) > a:hover,
+#filtre .btn-reset:hover,
+body:has(form:not(#filtre)) > a:hover,
 body:has(.errorDisplay) > a:hover {
     box-shadow:
         inset 0 0 0 2px var(--xp-hover-orange),
@@ -270,10 +284,11 @@ body:has(.errorDisplay) > a:hover {
 }
 
 /* Effet "bouton enfoncé" au clic */
-article a:active,
+article > a:active,
 form button[type="submit"]:active,
 form input[type="submit"]:active,
-body:has(form) > a:active,
+#filtre .btn-reset:active,
+body:has(form:not(#filtre)) > a:active,
 body:has(.errorDisplay) > a:active {
     background: linear-gradient(180deg, #d8d4c5 0%, #ece9d8 100%);
     box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25);
@@ -368,7 +383,7 @@ article a[href^="supprimer.php"]:hover {
 /* --------------------------------------------------------------------------
    6. PAGES FORMULAIRES -> BOÎTE DE DIALOGUE WINDOWS XP (ajouter.php / modifier.php)
    -------------------------------------------------------------------------- */
-body:has(form),
+body:has(form:not(#filtre)),
 body:has(.errorDisplay) {
     flex-direction: column;
     align-items: center;
@@ -552,4 +567,55 @@ form input[type="submit"] {
 
 .errorDisplay ul {
     padding-left: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   8. BARRE DE FILTRE PAR MOTS-CLÉS & MESSAGE "AUCUN RÉSULTAT" (index.php)
+   -------------------------------------------------------------------------- */
+#filtre {
+    flex-basis: 100%;
+    max-width: 780px;
+    margin: 0 auto 8px auto;
+    padding: 0 16px 14px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#filtre::before {
+    content: "MediaBox — Filtrer les ressources";
+    flex-basis: 100%;
+    margin: 0 -16px 6px -16px;
+}
+
+#filtre label {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+#filtre input[type="text"] {
+    flex: 1 1 240px;
+    width: auto;
+    margin-bottom: 0;
+}
+
+#filtre button[type="submit"] {
+    align-self: center;
+    min-width: auto;
+    margin-top: 0;
+    padding: 6px 16px;
+}
+
+.aucun-resultat {
+    flex-basis: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 700;
+    background-color: var(--xp-surface);
+    border: 3px solid var(--xp-blue-border);
+    border-radius: 8px 8px 3px 3px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
