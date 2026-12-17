@@ -9,7 +9,7 @@ $motsCles = "";
 $description = "";
 $url = "";
 
-$extensionsAutorisees = ['pdf', 'doc', 'docx', 'txt', 'jpg', 'png'];// types de fichiers autorisés
+$extensionsAutorisees = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'txt', 'docx', 'odt'];// types de fichiers autorisés
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") { 
 
@@ -51,6 +51,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 //Traitement des fichiers après vérification : 
 
     if (empty($erreurs)) { //Verifie la variable erreur et défini le dossier source
+        $titre       = str_replace('"', '&quot;', $titre); //17 dec : Suggestion gemini, évite la corruption des fichiers si l'utilisateur met des parentheses dans les form 
+        $motsCles    = str_replace('"', '&quot;', $motsCles); //Garde la même logique on prends juste en compte ce cas.
+        $description = str_replace('"', '&quot;', $description);
+        $url         = str_replace('"', '&quot;', $url);
+
         if ($type === "document") {
             $dossierDestination = "uploads/";
             
@@ -59,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 mkdir($dossierDestination, 0755, true);
             }
 
-            $nomFichier = basename($_FILES["fichier"]["name"]); //Extrait le nom et l'extension sans le chemin de fichier.
+            $nomFichier = uniqid('doc_') . '.' . $extension; //17 dec : Permet de générer un nom unique en gardant l'extension de fichier.
             $cheminFinal = $dossierDestination . $nomFichier;
 
             // Déplace le fichier de la mémoire temporaire vers le dossier final (revoir doc fonction move_uploaded)
@@ -98,13 +103,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="utf-8">
     <title>Ajoutez un document</title>
-    <link rel="stylesheet" href="style/style2.css">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
 
-<!-- Affichage simple des erreurs, à styliser avec du CSS -->
+<!-- Affichage simple des erreurs -->
 <?php if (!empty($erreurs)): ?>
-    
+    <div class="errorDisplay">
+        <ul>
+            <?php foreach ($erreurs as $erreur): ?> 
+                <li><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></li> 
+            <?php endforeach; ?>
+        </ul>
+    </div>
 <?php endif; ?>
 
 

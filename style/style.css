@@ -1,160 +1,621 @@
-body{
-    display:flex;
-    flex-wrap: wrap;
-    justify-content:space-evenly;
-    gap:20px;
-    padding: 20px 20px 100px 20px;
+/* ==========================================================================
+   MEDIABOX — THÈME WINDOWS XP (LUNA BLUE)
+   Fichier : style/style2.css
+   Fonctionne directement avec index.php, ajouter.php et modifier.php
+   sans aucune modification du code HTML.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PALETTE & VARIABLES CSS (:root)
+   Modifier ces variables permet de passer facilement au thème XP Olive ou Silver.
+   -------------------------------------------------------------------------- */
+:root {
+    /* Polices authentiques Windows XP */
+    --xp-font-ui: "Tahoma", "Segoe UI", "Verdana", sans-serif;
+    --xp-font-title: "Trebuchet MS", "Tahoma", sans-serif;
+
+    /* Surface beige/crème caractéristique des fenêtres XP */
+    --xp-surface: #ece9d8;
+    --xp-surface-light: #f5f4ea;
+    --xp-surface-dark: #d6d2c2;
+
+    /* Bleu Luna (bordures et barre de titre) */
+    --xp-blue-border: #0054e3;
+    --xp-blue-dark: #003c74;
+    --xp-blue-shadow: #0a246a;
+
+    /* Couleurs d'accentuation XP */
+    --xp-hover-orange: #f8b330;
+    --xp-focus-blue: #89b8ff;
+    --xp-input-border: #7f9db9;
+    --xp-danger-red: #d63218;
+    --xp-text: #000000;
+    --xp-text-muted: #444444;
+
+    /* Hauteur de la barre des tâches en bas d'écran */
+    --xp-taskbar-height: 40px;
 }
-article{
-    background-color: #ffffff;
-    width: 300px;
-    border:2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 20px;
+
+/* --------------------------------------------------------------------------
+   2. RESET & FOND D'ÉCRAN "BLISS" (100 % CSS)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--xp-font-ui);
+    font-size: 13px;
+    color: var(--xp-text);
+
+    /* Mise en page des fenêtres sur le bureau (index.php) */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 24px;
+    padding: 28px 24px calc(var(--xp-taskbar-height) + 40px) 24px;
+
+    /* Fond d'écran inspiré de la colline "Bliss" de Windows XP */
+    background-color: #3a8ee6;
+    background-image:
+        /* Colline verte au premier plan (droite) */
+        radial-gradient(ellipse 90% 42% at 75% 105%, #4ea822 0%, #3d8f18 65%, transparent 66%),
+        /* Colline verte en arrière-plan (gauche) */
+        radial-gradient(ellipse 85% 48% at 22% 108%, #6ac438 0%, #52a924 62%, transparent 63%),
+        /* Nuages blancs doux dans le ciel */
+        radial-gradient(ellipse 35% 12% at 20% 22%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 10% at 72% 16%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
+        /* Dégradé du ciel bleu */
+        linear-gradient(180deg, #1f5fd6 0%, #5ca6f2 45%, #b8deff 72%, #74bf43 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Barre des tâches fixe Windows XP Luna en bas de l'écran */
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--xp-taskbar-height);
+    z-index: 90;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        #3168d5 0%,
+        #4993e6 9%,
+        #2663d8 18%,
+        #225ad9 55%,
+        #1f53cf 88%,
+        #1941a5 100%
+    );
+    border-top: 1px solid #63a4f7;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   3. CARTES DE RESSOURCES -> FENÊTRES WINDOWS XP (index.php)
+   -------------------------------------------------------------------------- */
+article {
+    width: 320px;
+    background-color: var(--xp-surface);
+    border: 3px solid var(--xp-blue-border);
+    border-radius: 8px 8px 3px 3px;
+    padding: 0 0 14px 0;
+
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.38),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-article h1{
-    color: #284077;
-    display : flex;
+
+article:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+
+/* Barre de titre bleue brillante Luna */
+article h1 {
+    position: relative;
+    margin: 0 0 4px 0;
+    padding: 7px 38px 7px 10px;
+
+    display: flex;
     align-items: center;
-    gap: 12px;
-    padding-bottom: 12px;
+    gap: 8px;
+
+    font-family: var(--xp-font-title);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 1px 1px 1px var(--xp-blue-shadow);
+
+    background: linear-gradient(
+        180deg,
+        #0997ff 0%,
+        #0053ee 8%,
+        #0050ee 40%,
+        #06f 88%,
+        #06f 93%,
+        #005bff 95%,
+        #003dd7 100%
+    );
+    border-bottom: 1px solid #003399;
+    user-select: none;
 }
-/* Merci Gemini Pro pour le bouton voir : */
-article a {
-    margin-top: auto;
+
+/* Icône du document / favori dans la barre de titre */
+article h1 img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 3px;
+    padding: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Bouton rouge "Fermer" [×] typique de Windows XP -> sert à supprimer la ressource */
+article h1 a.btn-fermer {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+
+    font-family: var(--xp-font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+
+    background: linear-gradient(135deg, #f59c87 0%, #e04628 45%, #c1210e 100%);
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: filter 0.12s ease;
+}
+
+article h1 a.btn-fermer:hover {
+    filter: brightness(1.15);
+}
+
+article h1 a.btn-fermer:active {
+    filter: brightness(0.85);
+}
+
+/* Contenu texte dans le corps beige de la fenêtre */
+article p {
+    margin: 0;
+    padding: 0 14px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--xp-text);
+    overflow-wrap: anywhere;
+}
+
+article p:last-of-type {
+    color: var(--xp-text-muted);
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #d0ccb8;
+    box-shadow: 0 1px 0 #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. BOUTONS WINDOWS XP (Classiques, Défaut & Suppression)
+   -------------------------------------------------------------------------- */
+article > a,
+form button[type="submit"],
+form input[type="submit"],
+#filtre .btn-reset,
+body:has(form:not(#filtre)) > a,
+body:has(.errorDisplay) > a {
     display: inline-block;
     text-align: center;
     text-decoration: none;
-    background-color: #f1f5f9;
-    color: #0f172a;
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 10px 16px;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-article a:hover {
-    background-color: #2563eb;
-    color: #ffffff;
+    cursor: pointer;
+
+    font-family: var(--xp-font-ui);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--xp-text);
+
+    padding: 6px 14px;
+    border: 1px solid var(--xp-blue-dark);
+    border-radius: 3px;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f7f6f0 45%,
+        #ece9d8 85%,
+        #d8d4c5 100%
+    );
+    box-shadow:
+        inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: box-shadow 0.12s ease, background 0.12s ease;
 }
 
-#ajouter{
-    color :white;
-    position :fixed;
-    bottom: 28px;
-    right: 28px;
-    background-color: #5a8eff;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 14px 24px;
-    border-radius: 9999px;
-    box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+/* Espacement des boutons d'action dans chaque fenêtre <article> */
+article > a {
+    margin: 2px 14px;
+}
+
+article > a:first-of-type {
+    margin-top: auto;
+}
+
+/* Halo orange emblématique au survol d'un bouton XP */
+article > a:hover,
+form button[type="submit"]:hover,
+form input[type="submit"]:hover,
+#filtre .btn-reset:hover,
+body:has(form:not(#filtre)) > a:hover,
+body:has(.errorDisplay) > a:hover {
+    box-shadow:
+        inset 0 0 0 2px var(--xp-hover-orange),
+        0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Effet "bouton enfoncé" au clic */
+article > a:active,
+form button[type="submit"]:active,
+form input[type="submit"]:active,
+#filtre .btn-reset:active,
+body:has(form:not(#filtre)) > a:active,
+body:has(.errorDisplay) > a:active {
+    background: linear-gradient(180deg, #d8d4c5 0%, #ece9d8 100%);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+    transform: translateY(1px);
+}
+
+/* Bouton "Voir" (target="_blank") : style bouton par défaut XP (liseré bleu) */
+article a[target="_blank"],
+form button[type="submit"],
+form input[type="submit"] {
+    font-weight: 700;
+    box-shadow:
+        inset 0 0 0 2px var(--xp-focus-blue),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Bouton "Supprimer" : halo rougeâtre au survol */
+article a[href^="supprimer.php"]:hover {
+    color: #8f1606;
+    box-shadow:
+        inset 0 0 0 2px #eb6b56,
+        0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   5. BOUTON "AJOUTER UNE RESSOURCE" -> BOUTON "DÉMARRER" VERT XP
+   -------------------------------------------------------------------------- */
+#ajouter {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: var(--xp-taskbar-height);
     z-index: 100;
-}
-#ajouter:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 22px 0 16px;
+
+    font-family: var(--xp-font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    text-decoration: none;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.65);
+
+    background: linear-gradient(
+        180deg,
+        #7fd06b 0%,
+        #3fa336 14%,
+        #37962d 50%,
+        #2b8221 85%,
+        #4fb842 100%
+    );
+    border: none;
+    border-top: 1px solid #9be488;
+    border-right: 1px solid #1e5e17;
+    border-radius: 0 12px 12px 0;
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.45),
+        2px 0 6px rgba(0, 0, 0, 0.35);
+    transition: filter 0.15s ease;
 }
 
-body:has(form) {
-    display: flex;
+/* Petit symbole "+" vert/blanc façon logo Démarrer */
+#ajouter::before {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1;
+    color: #2b8221;
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d9f5cf 100%);
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+#ajouter:hover {
+    filter: brightness(1.1);
+}
+
+#ajouter:active {
+    filter: brightness(0.92);
+    box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGES FORMULAIRES -> BOÎTE DE DIALOGUE WINDOWS XP (ajouter.php / modifier.php)
+   -------------------------------------------------------------------------- */
+body:has(form:not(#filtre)),
+body:has(.errorDisplay) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    background-color: #f8fafc;
-    padding: 40px 20px;
+    align-content: center;
+    gap: 16px;
+    padding: 28px 20px calc(var(--xp-taskbar-height) + 28px) 20px;
 }
 
-/* Titre principal de la page (si tu as un h1 hors du form) */
-body:has(form) > h1 {
-    color: #284077;
-    margin-bottom: 20px;
-    font-size: 1.6rem;
-}
-
-/* Le formulaire reprend le look d'une carte <article> */
 form {
-    background-color: #ffffff;
     width: 100%;
     max-width: 500px;
-    border: 2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 28px;
+    background-color: var(--xp-surface);
+    border: 3px solid var(--xp-blue-border);
+    border-radius: 8px 8px 3px 3px;
+    padding: 0 22px 20px 22px;
+
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    gap: 10px;
+    overflow: hidden;
+
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 
-/* Libellés des champs */
+/* Barre de titre XP générée en pur CSS en haut du formulaire */
+form::before {
+    content: "MediaBox — Propriétés de la ressource";
+    display: block;
+    margin: 0 -22px 10px -22px;
+    padding: 8px 14px;
+
+    font-family: var(--xp-font-title);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 1px 1px 1px var(--xp-blue-shadow);
+
+    background: linear-gradient(
+        180deg,
+        #0997ff 0%,
+        #0053ee 8%,
+        #0050ee 40%,
+        #06f 88%,
+        #003dd7 100%
+    );
+    border-bottom: 1px solid #003399;
+}
+
+/* Masque le <br> superflu dans ajouter.php pour garder un espacement régulier */
+form > br {
+    display: none;
+}
+
 form label {
-    font-weight: 600;
-    color: #284077;
-    font-size: 0.95rem;
-    margin-bottom: -8px; /* Rapproche le label de son champ */
+    display: block;
+    font-weight: 700;
+    color: var(--xp-text);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    margin-bottom: 4px;
 }
 
-/* Champs texte, URL, sélecteurs et fichier */
+form p {
+    margin: 6px 0 2px 0;
+    padding: 8px 10px;
+    background-color: var(--xp-surface-light);
+    border: 1px solid #c5c1ae;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+/* Champs de saisie XP (bordure bleu-gris #7f9db9 + légère ombre interne) */
 form input[type="text"],
 form input[type="url"],
 form input[type="file"],
 form select,
 form textarea {
+    display: block;
     width: 100%;
-    padding: 10px 14px;
-    border: 2px solid #e2e8f0;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    color: #0f172a;
-    background-color: #f8fafc;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+
+    font-family: var(--xp-font-ui);
+    font-size: 0.88rem;
+    color: var(--xp-text);
+    background-color: #ffffff;
+
+    border: 1px solid var(--xp-input-border);
+    border-radius: 1px;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Effet au clic dans un champ */
+form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
 form input:focus,
 form select:focus,
 form textarea:focus {
     outline: none;
-    border-color: #5a8eff;
-    background-color: #ffffff;
+    border-color: var(--xp-blue-border);
+    box-shadow:
+        inset 1px 1px 2px rgba(0, 0, 0, 0.08),
+        0 0 0 2px rgba(137, 184, 255, 0.65);
 }
 
-/* Bouton de validation (identique au bouton #ajouter) */
+/* Style du bouton "Choisir un fichier" intégré aux <input type="file"> */
+form input[type="file"] {
+    background-color: var(--xp-surface-light);
+    padding: 4px 6px;
+}
+
+form input[type="file"]::file-selector-button {
+    font-family: var(--xp-font-ui);
+    font-size: 0.82rem;
+    color: var(--xp-text);
+    padding: 4px 10px;
+    margin-right: 10px;
+    cursor: pointer;
+
+    border: 1px solid var(--xp-blue-dark);
+    border-radius: 3px;
+    background: linear-gradient(180deg, #ffffff 0%, #ece9d8 85%, #d8d4c5 100%);
+}
+
+form input[type="file"]::file-selector-button:hover {
+    box-shadow: inset 0 0 0 2px var(--xp-hover-orange);
+}
+
 form button[type="submit"],
 form input[type="submit"] {
+    align-self: flex-end;
+    min-width: 140px;
     margin-top: 8px;
-    background-color: #5a8eff;
+    padding: 7px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   7. BOÎTE D'ERREUR -> ALERTE CRITIQUE WINDOWS XP (.errorDisplay)
+   -------------------------------------------------------------------------- */
+.errorDisplay {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--xp-surface);
+    border: 3px solid var(--xp-blue-border);
+    border-radius: 8px 8px 3px 3px;
+    padding: 0 18px 16px 18px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+}
+
+.errorDisplay::before {
+    content: "✕  Erreur MediaBox";
+    display: block;
+    margin: 0 -18px 12px -18px;
+    padding: 7px 14px;
+
+    font-family: var(--xp-font-title);
+    font-size: 0.92rem;
+    font-weight: 700;
     color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    text-shadow: 1px 1px 1px #5c0a00;
+
+    background: linear-gradient(180deg, #f06d57 0%, #d63218 45%, #a81c08 100%);
+    border-bottom: 1px solid #7d1103;
 }
 
-form button[type="submit"]:hover,
-form input[type="submit"]:hover {
-    background-color: #1d4ed8;
-    transform: translateY(-2px);
+.errorDisplay p,
+.errorDisplay ul {
+    margin: 0;
+    color: #7d1103;
+    font-size: 0.88rem;
+    line-height: 1.5;
 }
 
-/* Lien de retour éventuel vers index.php */
-body:has(form) > a {
-    margin-top: 20px;
-    color: #284077;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
+.errorDisplay ul {
+    padding-left: 20px;
 }
 
-body:has(form) > a:hover {
-    text-decoration: underline;
+/* --------------------------------------------------------------------------
+   8. BARRE DE FILTRE PAR MOTS-CLÉS & MESSAGE "AUCUN RÉSULTAT" (index.php)
+   -------------------------------------------------------------------------- */
+#filtre {
+    flex-basis: 100%;
+    max-width: 780px;
+    margin: 0 auto 8px auto;
+    padding: 0 16px 14px 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#filtre::before {
+    content: "MediaBox — Filtrer les ressources";
+    flex-basis: 100%;
+    margin: 0 -16px 6px -16px;
+}
+
+#filtre label {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+#filtre input[type="text"] {
+    flex: 1 1 240px;
+    width: auto;
+    margin-bottom: 0;
+}
+
+#filtre button[type="submit"] {
+    align-self: center;
+    min-width: auto;
+    margin-top: 0;
+    padding: 6px 16px;
+}
+
+.aucun-resultat {
+    flex-basis: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 700;
+    background-color: var(--xp-surface);
+    border: 3px solid var(--xp-blue-border);
+    border-radius: 8px 8px 3px 3px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }

@@ -45,7 +45,7 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
         // Vérifie le type de document, qu'un fichier a bien été choisi et qu'il n'y a pas d'erreur d'upload
         if ($_FILES['fichier']['error'] === UPLOAD_ERR_OK) {
             $ext = strtolower(pathinfo($_FILES['fichier']['name'], PATHINFO_EXTENSION));
-            $autorisees = ['pdf', 'doc', 'docx', 'txt', 'jpg', 'png'];
+            $autorisees = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'txt', 'docx', 'odt'];
             if (!in_array($ext, $autorisees)) {
                 $erreurs[] = "Extension non autorisée. Formats acceptés : " . implode(', ', $autorisees);
             }
@@ -56,6 +56,11 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Traitement et enregistrement après vérification (inspiré de ajouter.php)
     if (empty($erreurs)) {
+        $resTitre    = str_replace('"', '&quot;', $resTitre);
+        $resMotsCles = str_replace('"', '&quot;', $resMotsCles);
+        $resDesc     = str_replace('"', '&quot;', $resDesc);
+        $resUrl      = str_replace('"', '&quot;', $resUrl);
+
         if ($resType === 'document') {
             // Si un nouveau fichier valide a été envoyé, on le déplace dans uploads/ et on supprime l'ancien
             if (isset($_FILES['fichier']) && $_FILES['fichier']['error'] === UPLOAD_ERR_OK) {
@@ -66,7 +71,7 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
                 }
 
                 $ancienFichier = $resFichier;
-                $nomFichier = basename($_FILES['fichier']['name']);
+                $nomFichier = uniqid('doc_') . '.' . $ext;
                 $cheminFinal = $dossierDestination . $nomFichier;
 
                 if (move_uploaded_file($_FILES['fichier']['tmp_name'], $cheminFinal)) {
@@ -109,7 +114,7 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="utf-8">
     <title>Modifiez un document</title>
-    <link rel="stylesheet" href="style/style2.css">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
 
@@ -133,17 +138,17 @@ if ($resFound && $_SERVER["REQUEST_METHOD"] == "POST") {
 
     <form method="POST" enctype="multipart/form-data">
         <label for="titre">Modifier Titre :</label>
-        <input type="text" id="titre" name="Titre" value="<?= htmlspecialchars($resTitre, ENT_QUOTES, 'UTF-8') ?>" required>
+        <input type="text" id="titre" name="Titre" value="<?= htmlspecialchars($resTitre, ENT_QUOTES, 'UTF-8', false) ?>" required>
 
         <label for="motsCles">Modifier mots-clés :</label>
-        <input type="text" id="motsCles" name="motsCles" value="<?= htmlspecialchars($resMotsCles, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="text" id="motsCles" name="motsCles" value="<?= htmlspecialchars($resMotsCles, ENT_QUOTES, 'UTF-8', false) ?>">
 
         <label for="desc">Modifier Description :</label>
-        <textarea id="desc" name="Description"><?= htmlspecialchars($resDesc, ENT_QUOTES, 'UTF-8') ?></textarea>
+        <textarea id="desc" name="Description"><?= htmlspecialchars($resDesc, ENT_QUOTES, 'UTF-8', false) ?></textarea>
 
         <?php if ($resType === 'favori'): ?>
             <label for="lien">URL :</label>
-            <input type="url" id="lien" name="lien" value="<?= htmlspecialchars($resUrl, ENT_QUOTES, 'UTF-8') ?>" required>
+            <input type="url" id="lien" name="lien" value="<?= htmlspecialchars($resUrl, ENT_QUOTES, 'UTF-8', false) ?>" required>
         <?php elseif ($resType === 'document'): ?>
             <p>Fichier actuel : <strong><?= htmlspecialchars($resFichier, ENT_QUOTES, 'UTF-8') ?></strong></p>
             <label for="fichier">Remplacer le fichier (facultatif) :</label>

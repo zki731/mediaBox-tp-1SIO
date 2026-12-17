@@ -1,0 +1,16 @@
+id:"1"
+type:"favori"
+titre:"Top Achat : site de vente de matériel informatique"
+mots-cles:"hardware, pc, gtx,"
+description:"TopAchat est une marque française de commerce électronique, spécialisée dans le matériel informatique et les PC sur mesure, exerçant ses activités principalement sur le Web"
+url:"https://www.topachat.com/"
+date:"2026-12-17"
+
+id:"2"
+type:"document"
+titre:"Manuel de ma carte graphique"
+mots-cles:"document, gpu, manuel"
+description:"Version numérique du manuel qui m'avais été fourni avec ma GTX 1660 SUPER en 2022"
+fichier:"doc_6b23e03adc695.pdf"
+date:"2026-12-17"
+

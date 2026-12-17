@@ -18,7 +18,7 @@ CONCERNANT L'USAGE DE L'IA :
 
 - L'intelligence artificielle me sert surtout d'agent de réflexion, elle m'aide sans me fournir l'intégralité du code, à comprendre pédagogiquement les concepts nécessaires à la réalisation du projet, au travers d'exemples et de guides quand je bloque.
 
-- Elle m'a notamment aidé sur ces trois parties : modifier la fonction lire() pour le filtre, et la mise en page finale de index.php. Elle a fait le CSS en se basant sur mon idée (design windows xp) (je ne suis pas un très bon graphiste). Elle m'as aussi aiguillé et conseillé sur la réalisation des derniers détails (validation W3C, etc) en me proposant des cours et en m'éclairant sur les notions que je manipulais.
+- Elle m'a notamment aidé sur ces trois parties : modifier la fonction lire() pour le filtre, et la mise en page finale de index.php. Elle a fait le CSS en se basant sur mon idée (design windows xp) (je ne suis pas un très bon graphiste). Elle m'as aussi aiguillé et conseillé sur la réalisation des derniers détails (validation W3C, etc) en me proposant des idées et en m'éclairant sur les notions que je manipulais.
 
 
 
