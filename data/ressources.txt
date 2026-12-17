@@ -14,14 +14,6 @@ description:"Version numérique du manuel qui m'avais été fourni avec ma GTX 1
 fichier:"doc_6b23e03adc695.pdf"
 date:"2026-12-17"
 
-id:"3"
-type:"favori"
-titre:"Site Officiel de NVIDIA"
-mots-cles:"Hardware, gpu, officiel"
-description:"Site officiel du fabriquant de puces graphiques nvidia"
-url:"https://www.nvidia.com/fr-fr/"
-date:"2026-12-17"
-
 id:"4"
 type:"document"
 titre:"Manuel de la MSI A320M-A PRO"

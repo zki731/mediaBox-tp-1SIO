@@ -22,10 +22,24 @@ Fonctionnalitées disponibles :
 - Fonctionnalité de modification integrée et fonctionnelle.
 
 
+## Documentation des fonctions (`includes/fonctions.php`)
+
+| Fonction | Rôle | Paramètres | Valeur retournée | Effets sur les fichiers |
+| :--- | :--- | :--- | :--- | :--- |
+| `lire(string $motsCles = '')` | Lit les ressources du fichier texte et les filtre éventuellement par mots-clés (logique ET, correspondance exacte, sans casse ni accents). | `$motsCles` (`string`, optionnel) : mots-clés séparés par des virgules. | `array` : tableau des ressources correspondantes (vide si aucun résultat). | Lecture seule de `data/ressources.txt`. |
+| `ecrire(array $documents)` | Enregistre l'ensemble des ressources au format `clé:"valeur"` séparées par une ligne vide. | `$documents` (`array`) : liste complète des ressources. | Aucune (`void`). | Écrase et réécrit `data/ressources.txt`. |
+| `getDocumentById($id)` | Recherche une ressource précise à partir de son identifiant. | `$id` (`int\|string`) : identifiant recherché. | `array\|null` : la ressource trouvée, ou `null` si inexistante. | Lecture seule via `lire()`. |
+| `ajouter(array $document)` | Ajoute une nouvelle ressource en lui attribuant automatiquement un nouvel identifiant unique (max + 1, ou 1). | `$document` (`array`) : champs de la ressource à ajouter. | `int` : l'identifiant généré pour la nouvelle ressource. | Réécrit `data/ressources.txt` avec la nouvelle entrée. |
+| `modifier($id, array $document)` | Met à jour les champs d'une ressource existante sans jamais modifier son `id`. | `$id` : identifiant cible ; `$document` (`array`) : champs à mettre à jour. | `bool` : `true` si modifiée, `false` si `id` introuvable. | Réécrit `data/ressources.txt` si la ressource existe. |
+| `supprimer($id)` | Supprime une ressource existante par son identifiant. | `$id` : identifiant de la ressource à supprimer. | `bool` : `true` si supprimée, `false` si `id` introuvable. | Réécrit `data/ressources.txt` et supprime le fichier associé dans `uploads/` (si document). |
+| `normaliser(string $texte)` | Prépare une chaîne pour une comparaison fiable (supprime espaces en bordure, passe en minuscules et retire les accents). | `$texte` (`string`) : texte à normaliser. | `string` : texte normalisé. | Aucun. |
+
+
 CONCERNANT L'USAGE DE L'IA :
 
 - L'intelligence artificielle me sert surtout d'agent de réflexion, elle m'aide sans me fournir l'intégralité du code, à comprendre pédagogiquement les concepts nécessaires à la réalisation du projet, au travers d'exemples, de guides, et de pistes de réflexion quand j'ai pu bloquer.
-
+- Elle a réalisé le CSS (je suis un piètre graphiste)
+- Elle m'as aidé sur la fin du projet à traquer ce qu'il manquait vis à vis du cahier des charges.
 
 ## Tests effectués
 
@@ -43,5 +57,5 @@ Difficultées rencontrées :
 
 J'ai trouvé modifier.php plus dur a faire que ajouter.php malgré les ressemblances. J'ai eu énormément de mal a comprendre la logique derrière le filtre par mots-clés. Il s'agit des deux parties sur lesquelles j'ai eu le plus recours à l'IA pour m'aider à comprendre la logique ainsi que les notions de programmation nécessaires.
 
-J'ai eu du mal à intégrer les fonctions de sécurité et certaines exigeances du cahier des charges. Ce qui me met le plus dans l'embarras vis à vis de ce projet, est d'avoir dans l'ensemble eu l'impression de le comprendre, mais de ne pas avoir su re-exploiter ce que j'ai appris convenablement en tp évalué.
+J'ai eu du mal à intégrer les fonctions de sécurité et certaines exigeances du cahier des charges. Ce qui me met le plus dans l'embarras vis à vis de ce projet, est d'avoir dans l'ensemble eu l'impression d'en comprendre les notions, mais de ne pas avoir su re-exploiter ce que j'ai appris convenablement en tp évalué.
 
